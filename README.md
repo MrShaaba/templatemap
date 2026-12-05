@@ -57,3 +57,7 @@ This is a new documented subset, not compatibility with Liquid, Jinja, Handlebar
 ## Convenience launchers
 
 From this directory, `./run.sh` starts this project and `./test.sh` runs its native test suite. These scripts change to their own directory, so they also work when invoked by absolute path.
+
+## License
+
+MIT. See `LICENSE`.
