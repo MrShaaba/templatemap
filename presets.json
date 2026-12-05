@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Catalog component migration",
+    "input": {
+      "entry": "page",
+      "templates": {
+        "page": "<main>\n{% include \"header\" %}\n<p>{{ product.name }}: {{ product.price }}</p>\n{% include \"footer\" %}\n</main>",
+        "header": "<h1>{{ shop.title }}</h1>",
+        "footer": "<footer>Available: {{ product.available }}</footer>"
+      },
+      "context": {
+        "shop": {
+          "title": "Cedar & Stone"
+        },
+        "product": {
+          "name": "Tray <small>",
+          "price": 18.5,
+          "available": true
+        }
+      }
+    }
+  },
+  {
+    "name": "Include cycle diagnostics",
+    "input": {
+      "entry": "a",
+      "templates": {
+        "a": "{% include \"b\" %}",
+        "b": "{% include \"a\" %}"
+      },
+      "context": {}
+    }
+  },
+  {
+    "name": "Unsupported syntax (expected error)",
+    "input": {
+      "entry": "page",
+      "templates": {
+        "page": "{% if ready %}Ready{% endif %}"
+      },
+      "context": {
+        "ready": true
+      }
+    }
+  }
+]
